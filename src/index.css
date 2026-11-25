@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Tajawal:wght@300;400;500;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 56% 96%;
+    --foreground: 222 37% 19%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 37% 19%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 37% 19%;
+    --primary: 233 82% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 38 45% 91%;
+    --secondary-foreground: 222 37% 19%;
+    --muted: 38 40% 92%;
+    --muted-foreground: 222 14% 44%;
+    --accent: 38 45% 91%;
+    --accent-foreground: 222 37% 19%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 36 30% 86%;
+    --input: 36 30% 84%;
+    --ring: 233 82% 65%;
+    --chart-1: 233 82% 65%;
+    --chart-2: 158 50% 60%;
+    --chart-3: 8 100% 77%;
+    --chart-4: 42 100% 71%;
+    --chart-5: 252 100% 85%;
+    --radius: 1rem;
+    --font-heading: 'Baloo Bhaijaan 2', 'Tajawal', sans-serif;
+    --font-body: 'Tajawal', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Baloo Bhaijaan 2', 'Tajawal', sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@media print {
+  body { background: white; }
+}

@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مُؤَشرْ — دليل المشروع الكامل</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Tajawal:wght@300;400;500;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: #FBF7F0;
+    color: #1F2A44;
+    line-height: 1.9;
+    padding: 0;
+  }
+
+  .cover {
+    background: linear-gradient(135deg, #5B6CF0 0%, #9CC9FF 100%);
+    color: white;
+    padding: 80px 40px 60px;
+    text-align: center;
+    border-radius: 0 0 40px 40px;
+    margin-bottom: 40px;
+  }
+
+  .cover h1 {
+    font-family: 'Baloo Bhaijaan 2', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+
+  .cover .subtitle {
+    font-size: 1.3rem;
+    opacity: 0.95;
+    margin-bottom: 8px;
+  }
+
+  .cover .tagline {
+    font-size: 1rem;
+    opacity: 0.85;
+    margin-top: 16px;
+    max-width: 600px;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .cover .meta {
+    margin-top: 30px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+
+  .container {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 0 30px 60px;
+  }
+
+  section {
+    background: white;
+    border-radius: 20px;
+    padding: 35px 40px;
+    margin-bottom: 28px;
+    box-shadow: 0 10px 40px -20px rgba(31,42,68,0.15);
+    border: 1px solid #EFE6D6;
+  }
+
+  section h2 {
+    font-family: 'Baloo Bhaijaan 2', sans-serif;
+    font-size: 1.7rem;
+    color: #5B6CF0;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 3px solid #FFD36E;
+    display: inline-block;
+  }
+
+  section h3 {
+    font-family: 'Baloo Bhaijaan 2', sans-serif;
+    font-size: 1.25rem;
+    color: #1F2A44;
+    margin: 22px 0 10px;
+  }
+
+  section p {
+    font-size: 1.05rem;
+    color: #3A4566;
+    margin-bottom: 14px;
+  }
+
+  section ul, section ol {
+    margin: 10px 25px 18px;
+    color: #3A4566;
+  }
+
+  section li {
+    margin-bottom: 10px;
+    font-size: 1.02rem;
+  }
+
+  .game-card {
+    background: #F8F4ED;
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin: 16px 0;
+    border-right: 5px solid #5B6CF0;
+  }
+
+  .game-card .game-title {
+    font-family: 'Baloo Bhaijaan 2', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1F2A44;
+    margin-bottom: 6px;
+  }
+
+  .game-card .game-skill {
+    display: inline-block;
+    background: #5B6CF0;
+    color: white;
+    font-size: 0.85rem;
+    padding: 3px 14px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+
+  .indicator-box {
+    background: linear-gradient(135deg, #F0F4FF 0%, #FFF0F5 100%);
+    border-radius: 16px;
+    padding: 22px 26px;
+    margin: 16px 0;
+    border: 1px solid #D5DEFF;
+  }
+
+  .indicator-box h4 {
+    font-family: 'Baloo Bhaijaan 2', sans-serif;
+    font-size: 1.15rem;
+    color: #5B6CF0;
+    margin-bottom: 8px;
+  }
+
+  .level-row {
+    display: flex;
+    gap: 12px;
+    margin: 12px 0;
+    flex-wrap: wrap;
+  }
+
+  .level-badge {
+    flex: 1;
+    min-width: 200px;
+    padding: 16px 20px;
+    border-radius: 14px;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  .level-low { background: #E8F8F0; color: #2A8A5C; }
+  .level-mid { background: #FFF6E6; color: #B8860B; }
+  .level-high { background: #FFE8E8; color: #C0392B; }
+
+  .formula {
+    background: #1F2A44;
+    color: #E8F0FF;
+    font-family: 'Courier New', monospace;
+    font-size: 0.95rem;
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin: 14px 0;
+    direction: ltr;
+    text-align: left;
+    overflow-x: auto;
+  }
+
+  .note {
+    background: #FFF8E1;
+    border-right: 4px solid #FFD36E;
+    padding: 16px 22px;
+    border-radius: 10px;
+    margin: 18px 0;
+    font-size: 0.98rem;
+  }
+
+  .note strong { color: #B8860B; }
+
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+
+  .tech-item {
+    background: #F0F4FF;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+    color: #3A4566;
+  }
+
+  .toc {
+    background: #F8F4ED;
+    border-radius: 16px;
+    padding: 28px 35px;
+    margin-bottom: 28px;
+  }
+
+  .toc h2 {
+    border: none;
+    margin-bottom: 14px;
+  }
+
+  .toc ol {
+    margin-right: 20px;
+    color: #3A4566;
+  }
+
+  .toc li {
+    margin-bottom: 8px;
+  }
+
+  .toc a {
+    color: #5B6CF0;
+    text-decoration: none;
+  }
+
+  .toc a:hover { text-decoration: underline; }
+
+  .footer-note {
+    text-align: center;
+    padding: 30px;
+    color: #8A92A6;
+    font-size: 0.9rem;
+  }
+
+  @media print {
+    body { background: white; }
+    .cover { border-radius: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    section { box-shadow: none; break-inside: avoid; page-break-inside: avoid; }
+    .game-card, .indicator-box, .level-badge, .tech-item, .note, .formula {
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>🧠 مُؤَشرْ</h1>
+  <div class="subtitle">منصة التقييم المبكر (ADHD)</div>
+  <div class="tagline">منصة عربية تفاعلية للكشف المبكر عن صعوبات التعلم واضطراب نقص الانتباه لدى الأطفال باستخدام الألعاب البصرية التفاعلية والقياس السلوكي المبتكر</div>
+  <div class="meta">دليل المشروع الكامل — كل التفاصيل التقنية والوظيفية</div>
+</div>
+
+<div class="container">
+
+  <div class="toc">
+    <h2>📑 المحتويات</h2>
+    <ol>
+      <li><a href="#idea">فكرة المشروع ورسالته</a></li>
+      <li><a href="#audience">الجمهور المستهدف</a></li>
+      <li><a href="#flow">رحلة التقييم خطوة بخطوة</a></li>
+      <li><a href="#games">الألعاب الأربعة وما تقيسه</a></li>
+      <li><a href="#scoring">محرك الحساب — كيف نحسب النتائج</a></li>
+      <li><a href="#indicators">المؤشرات المعرفية الثلاثة</a></li>
+      <li><a href="#levels">نظام التصنيف والدرجات</a></li>
+      <li><a href="#recommendations">نظام التوصيات</a></li>
+      <li><a href="#theme">نظام الثيمات الديناميكي</a></li>
+      <li><a href="#sound">النظام الصوتي</a></li>
+      <li><a href="#privacy">الخصوصية وتخزين البيانات</a></li>
+      <li><a href="#tech">التقنيات المستخدمة</a></li>
+      <li><a href="#limitations">القيود والملاحظات</a></li>
+    </ol>
+  </div>
+
+  <section id="idea">
+    <h2>💡 فكرة المشروع ورسالته</h2>
+    <p>
+      <strong>مُؤَشرْ</strong> هي منصة ويب عربية تهدف إلى الكشف المبكر عن المخاطر المعرفية لدى الأطفال —
+      بما في ذلك صعوبات التعلم واضطراب نقص الانتباه وفرط الحركة (ADHD) — قبل أن تتحوّل إلى تحديات تعليمية حقيقية.
+    </p>
+    <p>
+      الفلسفة وراء المشروع بسيطة: بدل اختبارات طويلة معقدة تتطلب قراءة وكتابة، نحوّل التقييم إلى
+      <strong>ألعاب بصرية تفاعلية</strong> يستمتع بها الطفل. الطفل يظن أنه يلعب، بينما نخن نقيس مهاراته المعرفية بدقة.
+    </p>
+    <p>
+      المنصة تعمل <strong>بالكامل بالصور والألوان</strong> — لا قراءة، لا كتابة، لا إدخال صوتي، لا تتبع للعين.
+      هذا يعني أن طفلاً لا يعرف القراءة بعد يستطيع إكمال التقييم بدون أي عائق لغوي.
+    </p>
+  </section>
+
+  <section id="audience">
+    <h2>👶 الجمهور المستهدف</h2>
+    <ul>
+      <li><strong>الأطفال:</strong> من 5 إلى 10 سنوات — الفئة العمرية المثلى للكشف المبكر</li>
+      <li><strong>الأهل:</strong> الذين يلاحظون مؤشرات على صعوبات تعلم أو تشتت انتباه ويريدون فرزاً أولياً</li>
+      <li><strong>المدرسون والمربون:</strong> للكشف المبكر داخل الصف قبل الإحالة لمختص</li>
+      <li><strong>الأخصائيون النفسيون التربويون:</strong> كأداة فرز أولية قبل التقييم السريري الشامل</li>
+    </ul>
+    <div class="note">
+      <strong>ملاحظة مهمة:</strong> المنصة أداة فرز أولية (Screening Tool)، وليست أداة تشخيص سريري.
+      النتائج تساعد على تحديد الحاجة لمتابعة مختص، ولا تُستبدل بالتقييم الإكلينيكي المعياري.
+    </div>
+  </section>
+
+  <section id="flow">
+    <h2>🚀 رحلة التقييم خطوة بخطوة</h2>
+    <ol>
+      <li><strong>الموافقة (Consent):</strong> يوافق الأهل على إجراء التقييم بعد قراءة الإيضاحات حول طبيعته وحدوده.</li>
+      <li><strong>الملف الشخصي (Profile):</strong> يُدخل الاسم (اختياري)، الجنس (ولد/بنت)، والعمر. حسب الجنس تتغير الثيمات والشخصيات.</li>
+      <li><strong>اختيار المرافق (Avatar):</strong> يختار الطفل شخصية مرافقة (ماسكوت) ترافقه طوال الألعاب — مثل صاروخ، روبو، نونة، أو هدهد.</li>
+      <li><strong>الألعاب الأربعة:</strong> يلعب الطفل أربع ألعاب متتالية، كل واحدة تقيس مهارة معرفية مختلفة.</li>
+      <li><strong>النتيجة والاحتفال:</strong> بعد إكمال الألعاب، يحسب النظام النتائج ويُنشئ تقريراً كاملاً، مع شاشة احتفال للطفل.</li>
+      <li><strong>التقرير:</strong> يعرض التقرير ملف الطفل، رسم رادار لست مهارات، تفصيل المؤشرات، وتوصيات عملية. يمكن حفظه أو مشاركته.</li>
+    </ol>
+  </section>
+
+  <section id="games">
+    <h2>🎮 الألعاب الأربعة وما تقيسه</h2>
+    <p>كل لعبة مصممة لتكون ممتعة للطفل بينما تجمع بيانات سلوكية دقيقة: عدد الإجابات الصحيحة، الأخطاء، ووقت الإكمال.</p>
+
+    <div class="game-card">
+      <div class="game-title">🧩 اللعبة الأولى — تركيب الصورة (Jigsaw)</div>
+      <div class="game-skill">تقيس: الإدراك البصري المكاني</div>
+      <p>يظهر للطفل شبكة من 6 خلايا (3×2) تحتوي على صور شفافة باهتة (مثل صاروخ، كوكب، نجم، فضائي، سفينة فضاء، مجرة). في الأسفل تظهر القطع مرتبة عشوائياً. يسحب الطفل كل قطعة لمكانها الصحيح.</p>
+      <p><strong>ما نقيسه:</strong> دقة التركيب، عدد الأخطاء (محاولات وضع خاطئة)، ووقت الإكمال. هذه اللعبة تكشف قدرة الطفل على تحليل الصورة مكانياً ومعرفة مكان كل قطعة.</p>
+    </div>
+
+    <div class="game-card">
+      <div class="game-title">👁️ اللعبة الثانية — مطابقة الأشكال والظلال (Shape-Shadow)</div>
+      <div class="game-skill">تقيس: التمييز البصري وسرعة المعالجة</div>
+      <p>تظهر أشكال ملونة (دائرة، مربع، مثلث، نجمة، قلب، هلال) في الأعلى، وفي الأسفل ظلالها الرمادية. يسحب الطفل كل شكل لظله المطابق. اللعبة تحتوي على جولتين لتأكيد النتائج.</p>
+      <p><strong>ما نقيسه:</strong> عدد المطابقات الصحيحة، الأخطاء، وسرعة الاستجابة. تكشف قدرة الطفل على التمييز البصري ومطابقة الأشكال بأشكالها المجردة.</p>
+    </div>
+
+    <div class="game-card">
+      <div class="game-title">🧠 اللعبة الثالثة — ذاكرة المتتاليات (Memory Sequence)</div>
+      <div class="game-skill">تقيس: الذاكرة العاملة</div>
+      <p>تظهر شبكة من 9 أزرار (3×3). تضيء الأزرار بتسلسل معين، ثم على الطفل تكرار نفس التسلسل بالترتيب. كل جولة يزداد التسلسل طولاً. اللعبة تستمر حتى يصل الطفل للمستوى الأقصى أو يفشل مرتين.</p>
+      <p><strong>ما نقيسه:</strong> أقصى مستوى تذكره الطفل، ودقة تكرار المتتاليات. تكشف سعة الذاكرة العاملة — وهي مهارة حاسمة للتعلم واتباع التعليمات متعددة الخطوات.</p>
+    </div>
+
+    <div class="game-card">
+      <div class="game-title">🎨 اللعبة الرابعة — تصنيف الألوان (Color Sort)</div>
+      <div class="game-skill">تقيس: الانتباه البصري والدقة الحركية</div>
+      <p>تظهر كرات ملونة في الأعلى وسلال ملونة في الأسفل. يسحب الطفل كل كرة للسلة المطابقة بلونها. الألوان تتدرج حسب الثيم (فضائي للولد، وردي/بنفسجي للبنت).</p>
+      <p><strong>ما نقيسه:</strong> دقة التصنيف اللوني، عدد الأخطاء (وضع كرة في سلة خاطئة)، وسرعة الإكمال. تكشف قدرة الطفل على الانتباه البصري والتصنيف والتحكم الحركي.</p>
+    </div>
+  </section>
+
+  <section id="scoring">
+    <h2>⚙️ محرك الحساب — كيف نحسب النتائج</h2>
+    <p>بعد إكمال الألعاب، يعمل محرك حسابي يحلّل البيانات المجموعة ويستخرج ثلاث مؤشرات معرفية. إليك التفاصيل الكاملة:</p>
+
+    <h3>1. تسجيل البيانات الخام</h3>
+    <p>خلال كل لعبة، نسجّل:</p>
+    <ul>
+      <li>عدد الإجابات/الإجراءات الصحيحة</li>
+      <li>عدد الأخطاء (محاولات خاطئة)</li>
+      <li>وقت الإكمال بالميلي ثانية</li>
+      <li>البيانات الخاصة بكل لعبة (مثل أقصى مستوى في الذاكرة، عدد الجولات في المطابقة)</li>
+    </ul>
+
+    <h3>2. حساب الدقة والمعدلات</h3>
+    <p>من البيانات الخام، نحسب نسب الدقة ومعدلات الخطأ لكل لعبة. مثلاً:</p>
+    <div class="formula">دقة_التركيب = القطع_الصحيحة / إجمالي_القطع<br>معدل_الخطأ = الأخطاء / إجمالي_القطع</div>
+
+    <h3>3. التطبيع (Normalization) حسب العمر</h3>
+    <p>نطبّق دالة تطبيع تحوّل القيم الخام إلى درجة بين 0 و 1، حيث:</p>
+    <ul>
+      <li><strong>0</strong> = أداء ممتاز (لا خطورة)</li>
+      <li><strong>1</strong> = أداء ضعيف (خطورة عالية)</li>
+    </ul>
+    <p>المعايير تختلف حسب العمر. مثلاً، الوقت المتوقع لإكمال لعبة:</p>
+    <div class="formula">الوقت_المتوقع = 90 ثانية لطفل 5 سنوات<br>الوقت_المتوقع = 45 ثانية لطفل 10 سنوات<br>(يتدرج خطياً بين هاتين القيمتين حسب العمر)</div>
+    <p>هذا يعني أن سرعة استجابة طبيعية لطفل 5 سنوات قد تُعتبر بطيئة لطفل 10 سنوات — والنظام يأخذ ذلك بالاعتبار.</p>
+
+    <h3>4. المتوسطات الموزونة (Weighted Averages)</h3>
+    <p>لكل مؤشر معرفي، نحسب متوسطاً موزوناً من عدة عوامل، لكل عامل وزن نسبي:</p>
+    <div class="formula">المؤشر = Σ(الدرجة × الوزن) / Σ(الأوزان) × 100</div>
+  </section>
+
+  <section id="indicators">
+    <h2>📊 المؤشرات المعرفية الثلاثة</h2>
+
+    <div class="indicator-box">
+      <h4>1. الإدراك البصري المكاني (Visual-Spatial)</h4>
+      <p>يُحسب من أربعة عوامل موزونة:</p>
+      <ul>
+        <li><strong>دقة تركيب الصورة</strong> (وزن 35%) — نسبة القطع الصحيحة</li>
+        <li><strong>أخطاء التوضيع</strong> (وزن 20%) — معدل الأخطاء في التركيب</li>
+        <li><strong>مطابقة الأشكال والظلال</strong> (وزن 30%) — دقة المطابقة البصرية</li>
+        <li><strong>سرعة المطابقة البصرية</strong> (وزن 15%) — وقت الإكمال مقارنة بالمتوقع للعمر</li>
+      </ul>
+    </div>
+
+    <div class="indicator-box">
+      <h4>2. الذاكرة العاملة (Working Memory)</h4>
+      <p>يُحسب من عاملين موزونين:</p>
+      <ul>
+        <li><strong>أقصى مستوى تذكر</strong> (وزن 50%) — أعلى مستوى وصل له الطفل في لعبة المتتاليات (المتوقع: 6 مستويات جيد، 3 مستويات ضعيف)</li>
+        <li><strong>دقة تكرار المتتاليات</strong> (وزن 50%) — نسبة التسلسلات الصحيحة من إجمالي المحاولات</li>
+      </ul>
+    </div>
+
+    <div class="indicator-box">
+      <h4>3. الانتباه البصري (Visual Attention)</h4>
+      <p>يُحسب من ثلاثة عوامل موزونة:</p>
+      <ul>
+        <li><strong>دقة التصنيف اللوني</strong> (وزن 40%) — نسبة الكرات الصحيحة</li>
+        <li><strong>سرعة التصنيف</strong> (وزن 30%) — وقت الإكمال مقارنة بالمتوقع للعمر</li>
+        <li><strong>أخطاء التوضيع اللوني</strong> (وزن 30%) — معدل وضع الكرات في سلال خاطئة</li>
+      </ul>
+    </div>
+
+    <h3>الدرجة الشاملة (Composite Score)</h3>
+    <p>الدرجة الشاملة للجلسة تُحسب كأعلى قيمة من المؤشرات الثلاثة:</p>
+    <div class="formula">الدرجة_الشاملة = max(الإدراك_البصري, الذاكرة_العاملة, الانتباه)</div>
+    <p>هذا يعني أن ارتفاع مؤشر واحد كافٍ للإشارة لخطورة — لأن أي ضعف في مهارة معرفية يستحق المتابعة.</p>
+
+    <h3>رسم الرادار (Radar Chart)</h3>
+    <p>يُعرض رسم رادار لست مهارات فرعية، يعكس نقاط القوة والضعف:</p>
+    <ul>
+      <li>الإدراك البصري المكاني</li>
+      <li>الذاكرة العاملة</li>
+      <li>الانتباه البصري</li>
+      <li>سرعة المعالجة</li>
+      <li>التصنيف والتمييز</li>
+      <li>الدقة الحركية</li>
+    </ul>
+  </section>
+
+  <section id="levels">
+    <h2>🚦 نظام التصنيف والدرجات</h2>
+    <p>كل مؤشر — وكذلك الدرجة الشاملة — يُصنّف إلى ثلاثة مستويات:</p>
+
+    <div class="level-row">
+      <div class="level-badge level-low">
+        🟢 أقل من 35<br>
+        <small>منخفض الخطورة</small>
+      </div>
+      <div class="level-badge level-mid">
+        🟡 35 إلى 59<br>
+        <small>متوسط — يحتاج متابعة</small>
+      </div>
+      <div class="level-badge level-high">
+        🔴 60 فأكثر<br>
+        <small>مرتفع — يوصى بتقييم مختص</small>
+      </div>
+    </div>
+
+    <p>التصنيف يعتمد على درجة المؤشر (0-100)، حيث الدرجة الأعلى تعني خطورة أكبر (لأننا نقيس مدى الانحراف عن الأداء الطبيعي).</p>
+  </section>
+
+  <section id="recommendations">
+    <h2>📋 نظام التوصيات</h2>
+    <p>بناءً على تصنيف كل مؤشر، يُولّد النظام توصيات مخصصة وعملية:</p>
+
+    <h3>إذا كان المؤشر مرتفع (60+):</h3>
+    <ul>
+      <li><strong>إدراك بصري:</strong> إحالة لأخصائي صعوبات تعلم أو أخصائي نفسي تربوي لتقييم معياري شامل</li>
+      <li><strong>ذاكرة عاملة:</strong> إحالة لأخصائي نفسي تربوي لتقييم الذاكرة العاملة والقدرات المعرفية</li>
+      <li><strong>انتباه:</strong> إحالة لطبيب أطفال نمائي أو أخصائي نفس لتقييم سريري للانتباه</li>
+    </ul>
+
+    <h3>إذا كان المؤشر متوسط أو مرتفع (35+):</h3>
+    <ul>
+      <li><strong>تمارين الإدراك البصري:</strong> 10-15 دقيقة يومياً من ألعاب تركيب الصور والمكعبات</li>
+      <li><strong>أنشطة التمييز البصري:</strong> ألعاب إيجاد الفروق، مطابقة الأشكال، تمييز الحروف المتشابهة</li>
+      <li><strong>تمارين الذاكرة العاملة:</strong> ألعاب تذكر المتتاليات، البطاقات المطابقة، تذكر القوائم</li>
+      <li><strong>تقسيم المعلومات:</strong> تقسيم التعليمات الطويلة لخطوات قصيرة وإعادة الطفل لها قبل التنفيذ</li>
+      <li><strong>تمارين الانتباه البصري:</strong> ألعاب التصنيف والفرز، إيجاد الأهداف وسط مشتتات</li>
+      <li><strong>تقسيم المهام:</strong> فترات قصيرة (10 دقائق) مع استراحات ومؤقت مرئي</li>
+    </ul>
+
+    <h3>إذا كانت جميع المؤشرات منخفضة:</h3>
+    <ul>
+      <li>مؤشرات ضمن المعدل الطبيعي — الاستمرار في تشجيع الألعاب البصرية وإعادة الفرز بعد 6 أشهر</li>
+    </ul>
+
+    <div class="note">
+      <strong>توصية دائمة:</strong> تتأثر نتائج الفرز بالتعب والوقت من اليوم؛ يُنصح بإعادة التقييم في وقت مختلف للتأكد من ثبات النتائج.
+    </div>
+  </section>
+
+  <section id="theme">
+    <h2>🎨 نظام الثيمات الديناميكي</h2>
+    <p>حسب جنس الطفل المختار، تتغير المنصة بالكامل:</p>
+
+    <h3>ثيم الولد — "فضاء وأبطال"</h3>
+    <ul>
+      <li><strong>الألوان:</strong> أزرق (#5B6CF0)، أصفر (#FFD36E)، خلفية زرقاء فاتحة</li>
+      <li><strong>قطع التركيب:</strong> صاروخ، طبق طائر، كوكب، نجم، فضائي، مجرة</li>
+      <li><strong>أزرار الذاكرة:</strong> عناصر فضائية</li>
+      <li><strong>ألوان التصنيف:</strong> أزرق، أحمر، أصفر، أخضر (مع مركبات)</li>
+      <li><strong>المرافقون:</strong> صاروخ، روبو، زيك، تيتو</li>
+      <li><strong>عبارات التشجيع:</strong> "بطل!"، "رائع!"، "انطلق!"، "نجم فضاء!"</li>
+    </ul>
+
+    <h3>ثيم البنت — "أميرات وحيوانات"</h3>
+    <ul>
+      <li><strong>الألوان:</strong> وردي (#FF9A8B)، بنفسجي (#C3B5FF)، خلفية وردية فاتحة</li>
+      <li><strong>قطع التركيب:</strong> يونيكورن، تاج، وردة، فراشة، أرنب، قوس قزح</li>
+      <li><strong>أزرار الذاكرة:</strong> عناصر طبيعية وزهور</li>
+      <li><strong>ألوان التصنيف:</strong> وردي، بنفسجي، أصفر، أخضر (مع رموز طبيعية)</li>
+      <li><strong>المرافقون:</strong> نونة، هدهد، وردة، ميمي</li>
+      <li><strong>عبارات التشجيع:</strong> "جميلة!"، "رائعة!"، "أنتِ أميرة!"، "ممتازة!"</li>
+    </ul>
+
+    <h3>محرك الضمائر العربية</h3>
+    <p>يستخدم النظام محرك مساعدة نحوي يضبط الضمائر والأفعال تلقائياً حسب جنس الطفل — مثلاً "اسحب القطع" للولد و"اسحبي القطع" للبنت — لضمان تجربة شخصية وصحيحة لغوياً.</p>
+  </section>
+
+  <section id="sound">
+    <h2>🔊 النظام الصوتي</h2>
+    <p>المنصة تستخدم <strong>Web Audio API</strong> لتوليد المؤثرات الصوتية برمجياً — بدون ملفات صوت خارجية، مما يقلل حجم التطبيق ويحسّن الأداء.</p>
+    <ul>
+      <li><strong>أصوات النجاح:</strong> نغمات إيجابية عند الإجابة الصحيحة (تشجيع للطفل)</li>
+      <li><strong>تسخين مسبق (Pre-warming):</strong> لضمان عمل الصوت على متصفحات iOS Safari</li>
+      <li><strong>زر كتم الصوت:</strong> مرئي دائماً للأهل أثناء الألعاب — يمكن كتم الصوت في أي وقت</li>
+      <li><strong>تغذية راجعة سمعية:</strong> تعزز شعور الطفل بالإنجاز وتزيد تفاعله</li>
+    </ul>
+  </section>
+
+  <section id="privacy">
+    <h2>🔒 الخصوصية وتخزين البيانات</h2>
+    <p>خصوصية بيانات الطفل أولوية قصوى في المنصة:</p>
+    <ul>
+      <li><strong>تخزين محلي:</strong> جميع بيانات الجلسات والنتائج تُخزن محلياً في المتصفح (LocalStorage) — لا تُرفع لأي خادم خارجي</li>
+      <li><strong>خصوصية كاملة:</strong> لا نطلب معلومات حساسة (مثل الاسم الكامل أو الهوية) — الاسم اختياري</li>
+      <li><strong>تحكم الأهل:</strong> الأهل يتحكمون في الجلسات، يمكنهم حذف أي تقرير في أي وقت</li>
+      <li><strong>مشاركة اختيارية:</strong> يمكن مشاركة التقرير عبر البريد الإلكتروني أو حفظه كملف PDF — باختيار الأهل فقط</li>
+    </ul>
+    <div class="note">
+      <strong>ملاحظة:</strong> لأن البيانات محلية، فإن مسح بيانات المتصفح سيحذف التقارير المحفوظة. يُنصح بتصدير التقارير المهمة كملفات PDF.
+    </div>
+  </section>
+
+  <section id="tech">
+    <h2>🛠️ التقنيات المستخدمة</h2>
+    <p>المنصة مبنية على تقنيات حديثة وموثوقة:</p>
+    <div class="tech-grid">
+      <div class="tech-item">React</div>
+      <div class="tech-item">Tailwind CSS</div>
+      <div class="tech-item">Framer Motion</div>
+      <div class="tech-item">Recharts</div>
+      <div class="tech-item">Vite</div>
+      <div class="tech-item">React Router</div>
+      <div class="tech-item">Web Audio API</div>
+      <div class="tech-item">LocalStorage</div>
+      <div class="tech-item">html2canvas</div>
+      <div class="tech-item">jsPDF</div>
+      <div class="tech-item">Lucide Icons</div>
+      <div class="tech-item">Context API</div>
+    </div>
+    <h3>الميزات التقنية البارزة</h3>
+    <ul>
+      <li><strong>دعم RTL كامل:</strong> المنصة بالكامل من اليمين لليسار، مصممة للغة العربية</li>
+      <li><strong>خطوط عربية:</strong> Baloo Bhaijaan 2 للعناوين و Tajawal للنصوص</li>
+      <li><strong>تصميم متجاوب:</strong> يعمل على الجوال والكمبيوتر</li>
+      <li><strong>Pointer Events:</strong> لضمان سلاسة السحب والإفلات على اللمس والماوس</li>
+      <li><strong>حركات تفاعلية:</strong> Framer Motion للحركات والانتقالات السلسة</li>
+      <li><strong>تصدير PDF:</strong> استخدام html2canvas و jsPDF لتوليد تقارير PDF قابلة للحفظ</li>
+      <li><strong>بنية مجزأة:</strong> تنظيم معياري (components, pages, context, utils, lib) لسهولة الصيانة</li>
+    </ul>
+  </section>
+
+  <section id="limitations">
+    <h2>⚠️ القيود والملاحظات</h2>
+    <ul>
+      <li><strong>معايير تقديرية:</strong> المعايير الحالية للتقييم تقديرية وليست معتمدة إكلينيكياً، ويجب مراجعتها من قبل متخصصين</li>
+      <li><strong>أداة فرز لا تشخيص:</strong> المنصة تساعد على الكشف المبكر، لكنها لا تُشخّص صعوبات التعلم أو ADHD — التشخيص يتطلب تقييماً سريرياً معيارياً</li>
+      <li><strong>عوامل مؤثرة:</strong> نتائج الفرز تتأثر بالتعب، وقت اليوم، حالة الطفل النفسية، والبيئة المحيطة</li>
+      <li><strong>الفئة العمرية:</strong> مصممة للأطفال 5-10 سنوات؛ خارج هذا النطاق قد لا تكون المعايير مناسبة</li>
+      <li><strong>البيئة الرقمية:</strong> تتطلب جهازاً بشاشة لمس أو ماوس؛ قد لا تكون مناسبة لكل البيئات</li>
+      <li><strong>المتابعة الدورية:</strong> يُنصح بإعادة التقييم دورياً (كل 6 أشهر) لمتابعة التطور</li>
+    </ul>
+    <div class="note">
+      <strong>إخلاء مسؤولية:</strong> هذه المنصة أداة فرز تعليمية مساعدة، وليست بديلاً عن التقييم أو التشخيص السريري من قبل مختص مؤهل. النتائج يجب ألا تُستخدم لاتخاذ قرارات تعليمية أو طبية دون استشارة مختص.
+    </div>
+  </section>
+
+  <div class="footer-note">
+    منصة مُؤَشرْ — التقييم المبكر (ADHD)<br>
+    دليل المشروع الكامل — تم إعداده للتوثيق والمرجعية
+  </div>
+
+</div>
+
+</body>
+</html>
