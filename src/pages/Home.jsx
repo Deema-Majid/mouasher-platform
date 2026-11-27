@@ -15,7 +15,7 @@ const MODULES = [
 
 export default function Home() {
   return (
-    <div dir="rtl" className="min-h-screen overflow-hidden bg-cream">
+    <div dir="rtl" className="relative min-h-screen overflow-hidden bg-cream">
       <div className="pointer-events-none absolute -top-40 left-[-10%] h-[28rem] w-[28rem] rounded-full bg-lilac/40 blur-3xl" />
       <div className="pointer-events-none absolute right-[-8%] top-40 h-[22rem] w-[22rem] rounded-full bg-mint/40 blur-3xl" />
       <main className="relative mx-auto max-w-6xl px-5 py-8">
