@@ -12,7 +12,7 @@ export default function Navbar() {
           className="h-10 w-10 rounded-full overflow-hidden"
         >
           <Image
-            src="/logo.svg"
+            src={`${import.meta.env.BASE_URL}logo.svg`}
             alt="شعار منصة التقييم المبكر"
             className="h-full w-full"
             fittingType="fill"

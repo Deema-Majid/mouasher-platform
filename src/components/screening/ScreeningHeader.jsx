@@ -16,7 +16,7 @@ export default function ScreeningHeader({ current }) {
           className="h-10 w-10 rounded-full overflow-hidden"
         >
           <Image
-            src="/logo.svg"
+            src={`${import.meta.env.BASE_URL}logo.svg`}
             alt="شعار مُؤَشرْ"
             className="h-full w-full"
             fittingType="fill"

@@ -17,7 +17,7 @@ export default function PageNotFound() {
           </p>
         </div>
         <a
-          href="/"
+          href={import.meta.env.BASE_URL}
           className="inline-flex items-center px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors"
         >
           العودة للرئيسية
